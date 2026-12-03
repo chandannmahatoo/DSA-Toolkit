@@ -3,36 +3,64 @@
 
 #include "student.h"
 
-void addStudent(
-  Student student[],
-  int &studentCount);
+class StudentManagement {
 
-void displayStudent(
-  const Student student[], 
-  int studentCount);
+private:
 
-int searchStudentByRoll(
-  const Student student[],
-  int studentCount,
-  int rollNumber
-);
+    // Find student index using roll number
+    int findStudentIndex(
+        const Student students[],
+        int studentCount,
+        int rollNumber
+    );
 
-void updateStudent(
-  Student student[],
-  int studentCount
-);
+    // Check whether roll number already exists
+    bool isDuplicateRoll(
+        const Student students[],
+        int studentCount,
+        int rollNumber,
+        int ignoredIndex = -1
+    );
 
-void deleteStudent(
-  Student student[],
-  int &studentCount
-);
+    // Reusable input functions
+    bool readInteger(
+        const char prompt[],
+        int& value
+    );
 
-bool checkDuplicateRoll(
-  const Student studen[],
-  int studentCount,
-  int rollNumber
-);
+    bool readStudentName(
+        char name[]
+    );
 
-int getStudentCount(int studentCount);
+
+public:
+
+    // Student management operations
+    void addStudent(
+        Student students[],
+        int& studentCount
+    );
+
+    void displayStudents(
+        const Student students[],
+        int studentCount
+    );
+
+    void searchStudent(
+        const Student students[],
+        int studentCount
+    );
+
+    void updateStudent(
+        Student students[],
+        int studentCount
+    );
+
+    void deleteStudent(
+        Student students[],
+        int& studentCount
+    );
+
+};
 
 #endif
