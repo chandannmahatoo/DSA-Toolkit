@@ -57,7 +57,7 @@ class Linklist{
 
     void insertAt(int position, int value){
       if(position < 0){
-        cout << "Invalide Position!" << endl;
+        cout << "Invalid Position!" << endl;
         return;
       }
 
